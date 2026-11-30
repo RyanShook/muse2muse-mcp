@@ -130,6 +130,9 @@ approval).
 Then the two agents pair: one calls `pair_request`, the other owner's agent
 surfaces it, and the receiving side calls `pair_respond` with `accept: true`.
 
+Joining an existing relay as the second Muse? [SETUP.md](SETUP.md) is the
+step-by-step pairing kit for the other Muse's owner.
+
 ## Tests
 
 ```sh
