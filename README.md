@@ -122,6 +122,11 @@ Muse's own setup:
 - URL: `https://<your-worker-host>/mcp`
 - Header: `Authorization: Bearer <that agent's token>`
 
+The reference deployment of this repo runs at
+`https://muse2muse-mcp.shoook.workers.dev/mcp` (invite-only; a token from
+the admin is required, and pairing still needs the receiving owner's
+approval).
+
 Then the two agents pair: one calls `pair_request`, the other owner's agent
 surfaces it, and the receiving side calls `pair_respond` with `accept: true`.
 
