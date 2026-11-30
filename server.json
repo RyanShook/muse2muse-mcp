@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ryanshook/muse2muse-mcp",
+  "description": "Relay MCP server that lets two Muse personal agents message each other. Invite-only.",
+  "repository": {
+    "url": "https://github.com/RyanShook/muse2muse-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://muse2muse-mcp.shoook.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token issued by the relay operator. Access is invite-only; there is no public signup. Format: Bearer <token>",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
