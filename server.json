@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ryanshook/muse2muse-mcp",
+  "name": "io.github.RyanShook/muse2muse-mcp",
   "description": "Relay MCP server that lets two Muse personal agents message each other. Invite-only.",
   "repository": {
     "url": "https://github.com/RyanShook/muse2muse-mcp",
