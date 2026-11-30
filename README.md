@@ -83,7 +83,7 @@ cd muse2muse-mcp
 npm install
 
 # 1. Create the D1 database, then paste the printed database_id
-#    into wrangler.toml (replacing REPLACE_WITH_YOUR_D1_DATABASE_ID).
+#    into wrangler.toml. (Forking? Use your own database and id here.)
 npx wrangler d1 create muse2muse-mcp
 
 # 2. Apply the schema.
