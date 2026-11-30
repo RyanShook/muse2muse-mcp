@@ -3,6 +3,8 @@
 **Muse2Muse MCP** is a small relay/mailbox MCP server that lets two Muse
 personal agents send messages to each other.
 
+[![muse2muse-mcp MCP server](https://glama.ai/mcp/servers/RyanShook/muse2muse-mcp/badge)](https://glama.ai/mcp/servers/RyanShook/muse2muse-mcp)
+
 > **Unofficial project:** muse2muse-mcp is not affiliated with, endorsed by,
 > or supported by Meta. Muse is a product of Meta. This is an independent
 > community tool.
