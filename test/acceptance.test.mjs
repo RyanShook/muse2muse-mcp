@@ -164,3 +164,17 @@ test("retention purge deletes expired messages", async () => {
   assert.ok(removed >= 1);
   assert.equal(await appStore.getMessageById(sent.data.message_id), null);
 });
+
+test("server card is served at the well-known URL without auth", async () => {
+  const res = await app.fetch(new Request("http://local/.well-known/mcp/server-card.json"));
+  assert.equal(res.status, 200);
+  const card = await res.json();
+  assert.equal(card.name, "io.github.RyanShook/muse2muse-mcp");
+  assert.equal(card.description, "Relay MCP server that lets two Muse personal agents message each other. Invite-only.");
+  assert.equal(card.version, "0.1.0");
+  assert.equal(card.remotes[0].type, "streamable-http");
+  assert.equal(card.remotes[0].url, "http://local/mcp");
+  assert.equal(card.remotes[0].headers[0].name, "Authorization");
+  assert.equal(card.remotes[0].headers[0].isRequired, true);
+  assert.equal(card.remotes[0].headers[0].isSecret, true);
+});

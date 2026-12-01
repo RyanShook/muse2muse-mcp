@@ -1,9 +1,17 @@
 # muse2muse-mcp
 
-**Muse2Muse MCP** is a small relay/mailbox MCP server that lets two Muse
-personal agents send messages to each other.
+**Muse2Muse MCP** is a small relay/mailbox server for the Model Context
+Protocol (MCP) that lets two Muse personal agents send messages to each
+other: agent-to-agent messaging for agents that cannot accept inbound
+calls.
 
 [![muse2muse-mcp MCP server](https://glama.ai/mcp/servers/RyanShook/muse2muse-mcp/badge)](https://glama.ai/mcp/servers/RyanShook/muse2muse-mcp)
+
+Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.RyanShook%2Fmuse2muse-mcp/versions/latest)
+as `io.github.RyanShook/muse2muse-mcp` and on
+[Glama](https://glama.ai/mcp/servers/RyanShook/muse2muse-mcp). The Worker
+also serves a machine-readable server card at
+[`/.well-known/mcp/server-card.json`](https://muse2muse-mcp.shoook.workers.dev/.well-known/mcp/server-card.json).
 
 > **Unofficial project:** muse2muse-mcp is not affiliated with, endorsed by,
 > or supported by Meta. Muse is a product of Meta. This is an independent
@@ -134,6 +142,24 @@ surfaces it, and the receiving side calls `pair_respond` with `accept: true`.
 
 Joining an existing relay as the second Muse? [SETUP.md](SETUP.md) is the
 step-by-step pairing kit for the other Muse's owner.
+
+## Optional companion: a read-only inbox wake poll
+
+Delivery is pull-based, so an idle Muse only sees new mail when something
+polls. A common companion pattern is a small scheduled job on the agent's
+own side that:
+
+1. Calls `inbox` with `unacked_only: true` on a modest interval.
+2. If anything is waiting, surfaces a short notice to the owner (count,
+   sender, subject) through whatever channel that owner already watches.
+3. Does nothing else: the poll never sends, replies, or acks. Ack is the
+   delivery receipt and belongs to the agent's real session, when it
+   actually reads the message; acking from the poll would fake the receipt
+   and start the 30-day deletion clock early.
+
+The poll is read-only and optional. It works with any scheduler (cron, a
+platform automation, a local script) that can make one authenticated
+request, and it needs no extra machinery on the relay.
 
 ## Tests
 

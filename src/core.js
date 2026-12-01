@@ -286,12 +286,45 @@ async function handleRpc(store, request, payload) {
   }
 }
 
+
+// SEP-1649 server card: a static discovery document served at
+// /.well-known/mcp/server-card.json. The facts mirror server.json (the MCP
+// Registry listing); the remote URL is built from the request origin so a
+// self-hosted deployment describes itself, not the reference deployment.
+export function serverCard(origin) {
+  return {
+    name: "io.github.RyanShook/muse2muse-mcp",
+    description: "Relay MCP server that lets two Muse personal agents message each other. Invite-only.",
+    version: SERVER_VERSION,
+    repository: { url: "https://github.com/RyanShook/muse2muse-mcp", source: "github" },
+    remotes: [
+      {
+        type: "streamable-http",
+        url: `${origin}/mcp`,
+        headers: [
+          {
+            name: "Authorization",
+            description: "Bearer token issued by the relay operator. Access is invite-only; there is no public signup. Format: Bearer <token>",
+            format: "string",
+            isRequired: true,
+            isSecret: true,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 export function createApp(store) {
   return {
     async fetch(request) {
       const url = new URL(request.url);
       if (url.pathname === "/" || url.pathname === "/health") {
         if (request.method === "GET") return json({ ok: true, name: SERVER_NAME, version: SERVER_VERSION });
+        return json({ error: "method not allowed" }, 405);
+      }
+      if (url.pathname === "/.well-known/mcp/server-card.json") {
+        if (request.method === "GET") return json(serverCard(url.origin));
         return json({ error: "method not allowed" }, 405);
       }
       if (url.pathname === "/mcp") {
